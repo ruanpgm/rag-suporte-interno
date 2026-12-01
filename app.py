@@ -3,7 +3,6 @@
 import json
 from datetime import datetime, timezone
 from pathlib import Path
-
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
@@ -12,12 +11,12 @@ from pydantic import BaseModel, Field
 from agente import BASE, Indice
 
 
-ROOT = Path(__file__).parent
-PUBLIC = ROOT / "public"
+PUBLIC = Path(__file__).parent / "public"
 INDEX = Indice(json.loads(BASE.read_text(encoding="utf-8")))
 
 app = FastAPI(title="Laboratório de suporte com RAG", docs_url=None, redoc_url=None)
-app.mount("/assets", StaticFiles(directory=PUBLIC), name="assets")
+if PUBLIC.is_dir():
+    app.mount("/assets", StaticFiles(directory=PUBLIC), name="assets")
 
 
 class Question(BaseModel):
