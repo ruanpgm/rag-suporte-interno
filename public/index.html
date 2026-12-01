@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071b2c">
+  <meta name="description" content="Demonstração pública de busca em uma base fictícia de soluções de suporte, com encaminhamento responsável.">
+  <title>Suporte inteligente · Ruan Gomes</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Início da demonstração">
+        <span class="brand-mark">RG<span class="brand-dot">.</span></span>
+        <span class="brand-copy"><strong>Ruan Gomes</strong><small>Projetos de IA aplicada</small></span>
+      </a>
+      <a class="top-link" href="https://github.com/ruanpgm/rag-suporte-interno" target="_blank" rel="noopener noreferrer">Ver código no GitHub <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="layout">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="pulse"></span> PROJETO PÚBLICO · SUPORTE N1</div>
+        <h1 id="page-title">Suporte que encontra a resposta. <em>E sabe quando parar.</em></h1>
+        <p class="lead">Descreva um problema de TI. Esta demonstração busca soluções em uma base fictícia, apresenta uma orientação por vez e prepara um encaminhamento quando não encontra uma resposta confiável.</p>
+
+        <div class="stats" aria-label="Características da demonstração">
+          <div><strong>12</strong><span>artigos fictícios</span></div>
+          <div><strong>03</strong><span>tentativas no máximo</span></div>
+          <div><strong>0</strong><span>dados corporativos</span></div>
+        </div>
+
+        <div class="method">
+          <div class="method-heading"><span class="method-icon">✳</span><h2>O raciocínio por trás</h2></div>
+          <ol>
+            <li><span>01</span><p><strong>Buscar</strong><br>Encontrar um artigo relevante na base.</p></li>
+            <li><span>02</span><p><strong>Orientar</strong><br>Oferecer uma solução de cada vez e ouvir o retorno.</p></li>
+            <li><span>03</span><p><strong>Encaminhar</strong><br>Gerar o histórico para o analista, sem inventar uma resposta.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="demo" aria-labelledby="demo-title">
+        <div class="demo-top"><div><span class="demo-kicker">EXPERIMENTE</span><h2 id="demo-title">Assistente de suporte</h2></div><span class="live-pill"><span></span> Demo ativa</span></div>
+        <div class="demo-note"><span aria-hidden="true">◇</span><p>Ambiente de demonstração. A busca é local sobre dados sintéticos; nenhum chamado real é aberto no GLPI.</p></div>
+
+        <form id="question-form" class="question-form">
+          <label for="question">O que aconteceu?</label>
+          <textarea id="question" name="question" rows="3" maxlength="500" minlength="4" placeholder="Ex.: A VPN não conecta depois que troquei minha senha" required></textarea>
+          <div class="input-bottom"><span id="character-count">0 / 500 caracteres</span><button id="ask-button" class="primary-button" type="submit">Buscar orientação <span aria-hidden="true">↗</span></button></div>
+        </form>
+
+        <div class="examples"><span>TENTE UM EXEMPLO</span><div class="examples-row"><button type="button" data-example="A VPN não conecta depois que troquei minha senha">VPN e senha</button><button type="button" data-example="A impressora sumiu da lista de dispositivos">Impressora</button><button type="button" data-example="Qual é o horário do almoço do refeitório?">Fora da base</button></div></div>
+
+        <div id="result" class="result" aria-live="polite" hidden></div>
+        <div class="demo-footer"><span>Busca por similaridade · Sem chave de API</span><button id="reset-button" type="button" hidden>Nova pergunta</button></div>
+      </section>
+    </main>
+
+    <footer class="footer"><p>Reimplementação pública de um padrão usado em produção, com lógica e dados simplificados para apresentação.</p><a href="https://github.com/ruanpgm" target="_blank" rel="noopener noreferrer">Mais projetos ↗</a></footer>
+  </div>
+</body>
+</html>

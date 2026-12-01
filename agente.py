@@ -16,6 +16,7 @@ CHAMADOS = RAIZ / "chamados"
 
 LIMIAR = 0.12        # abaixo disso o agente diz que não sabe
 TENTATIVAS = 3       # sem limite ele entra em loop e perde a confiança do usuário
+RELATIVO_A_MELHOR = 0.65  # não oferecer artigos vagamente relacionados após a melhor resposta
 
 STOP = {"de","da","do","a","o","e","em","um","uma","para","com","no","na","que",
         "meu","minha","nao","não","esta","está","ao","os","as","por","se","eu"}
@@ -60,6 +61,14 @@ class Indice:
         notas.sort(key=lambda x: -x[0])
         return notas[:k]
 
+    def buscar_relevantes(self, consulta):
+        """Aplica um corte absoluto e um relativo ao melhor resultado da pergunta."""
+        candidatos = self.buscar(consulta, k=TENTATIVAS)
+        if not candidatos or candidatos[0][0] < LIMIAR:
+            return []
+        corte = max(LIMIAR, candidatos[0][0] * RELATIVO_A_MELHOR)
+        return [(nota, art) for nota, art in candidatos if nota >= corte]
+
 
 def abrir_chamado(consulta, historico):
     CHAMADOS.mkdir(exist_ok=True)
@@ -78,17 +87,15 @@ def abrir_chamado(consulta, historico):
 def atender(indice, consulta, respostas=None):
     """respostas: lista de 's'/'n' para rodar sem interação (demo e teste)."""
     fila = iter(respostas or [])
-    candidatos = indice.buscar(consulta, k=TENTATIVAS)
+    candidatos = indice.buscar_relevantes(consulta)
 
-    if not candidatos or candidatos[0][0] < LIMIAR:
+    if not candidatos:
         print("  agente: não encontrei nada confiável sobre isso. Abrindo chamado.")
         print(f"  → {abrir_chamado(consulta, []).name}")
         return
 
     tentados = []
     for n, (nota, art) in enumerate(candidatos, 1):
-        if nota < LIMIAR:
-            break
         print(f"\n  agente ({n}/{TENTATIVAS}) · {art['titulo']}  [sim {nota:.2f}]")
         for passo in art["passos"]:
             print(f"     {passo}")          # um passo por vez, não o manual inteiro

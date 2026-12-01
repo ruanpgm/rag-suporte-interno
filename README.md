@@ -1,5 +1,30 @@
 # rag-suporte-interno
 
+## Demo web
+
+Esta reimplementação pública também pode ser usada no navegador. A interface é uma
+**demonstração com dados fictícios**: usa busca TF-IDF local, não chama uma LLM e
+não abre chamados reais no GLPI. Quando não encontra uma solução relevante,
+gera uma prévia de chamado em JSON para download. A versão corporativa é separada.
+
+```bash
+pip install -r requirements.txt
+python -m uvicorn app:app --reload
+```
+
+Abra `http://127.0.0.1:8000`. Para validar o fluxo HTTP:
+
+```bash
+pip install httpx
+python -m unittest discover -s tests -v
+```
+
+O projeto usa `app.py` (FastAPI) e `public/`, estrutura reconhecida pela Vercel.
+O servidor não grava estado na demonstração web; a prévia do chamado é gerada
+na resposta e baixada pelo navegador. Só artigos acima de um corte absoluto e
+de um corte relativo ao melhor resultado são oferecidos. Assim, uma negativa
+não leva a recomendações pouco relacionadas ao problema original.
+
 Agente de suporte N1 que responde sobre a base interna de soluções e **abre chamado sozinho quando não resolve**.
 
 <picture>
