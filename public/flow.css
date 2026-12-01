@@ -1,0 +1,26 @@
+.guided-demo{border:1px solid #bed9dc;background:#eaf5f6;border-radius:18px;padding:22px;margin:25px 0 18px}
+.guided-demo h3{font:700 22px 'Space Grotesk',sans-serif;letter-spacing:-.03em;margin:8px 0}
+.guided-demo>p{font-size:13px;line-height:1.5;color:#536f78;margin:0 0 17px}
+.demo-run{width:100%;font-size:15px;padding:15px}
+.demo-progress{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.demo-progress li{border:1px solid #d1e2e5;background:#f8fcfc;color:#6c8790;border-radius:9px;padding:8px 6px;text-align:center;font-size:11px;font-weight:700;line-height:1.3}
+.demo-progress li.active{background:#d7f3ea;border-color:#7bc8b5;color:#126f61}
+.demo-progress li.done{background:#e4f4ee;border-color:#b5d9cb;color:#24735e}
+.demo-cases{display:grid;gap:10px;margin-top:16px}
+.demo-cases[hidden]{display:none}
+.demo-case{background:#fff;border:1px solid #d2e2e5;border-left:4px solid #238a78;border-radius:11px;padding:14px 15px}
+.demo-case.review{border-left-color:#cf9051}.demo-case.error{border-left-color:#ce654d}
+.case-label{color:#267b70;font-size:10px;font-weight:700;letter-spacing:.12em}
+.demo-case.review .case-label{color:#9a6535}.demo-case.error .case-label{color:#a14737}
+.demo-case h4{font:700 14px 'Space Grotesk',sans-serif;margin:6px 0;color:#183744}
+.case-outcome{display:block;color:#126f61;font-size:13px;margin-bottom:5px}
+.demo-case.review .case-outcome{color:#976039}
+.demo-case p{color:#5e7881;font-size:12px;line-height:1.45;margin:0}
+.manual-panel{border-top:1px solid #dce8ec;padding-top:16px}
+.manual-panel>summary{cursor:pointer;list-style:none;font-weight:700;font-size:13px;color:#1d6870;display:flex;justify-content:space-between;align-items:center}
+.manual-panel>summary::-webkit-details-marker{display:none}
+.manual-panel>summary:before{content:'+';display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#e3f1f1;margin-right:9px;font-size:17px}
+.manual-panel[open]>summary:before{content:'−'}
+.manual-panel>summary span{font-size:11px;font-weight:600;color:#79929a;margin-left:auto}
+.manual-panel .question-form{margin-top:22px}
+@media(max-width:600px){.guided-demo{padding:17px}.guided-demo h3{font-size:19px}.demo-progress li{font-size:10px;padding:7px 3px}}

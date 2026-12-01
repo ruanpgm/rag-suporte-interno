@@ -128,3 +128,71 @@ resetButton.addEventListener('click', () => {
   resetButton.hidden = true;
   questionField.focus();
 });
+
+const guidedButton = document.querySelector('#run-demo');
+const guidedCases = document.querySelector('#demo-cases');
+const guidedSteps = [...document.querySelectorAll('#demo-progress li')];
+const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function progress(step) {
+  guidedSteps.forEach((item, index) => {
+    item.classList.toggle('active', index === step);
+    item.classList.toggle('done', index < step);
+  });
+}
+
+async function askDemo(question, attemptedIds = []) {
+  const response = await fetch('/api/answer', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ question, attempted_ids: attemptedIds }),
+  });
+  if (!response.ok) throw new Error('A consulta da demonstração falhou. Tente novamente.');
+  return response.json();
+}
+
+function demoCard(label, question, outcome, description, kind) {
+  const card = element('article', `demo-case ${kind}`);
+  card.append(element('span', 'case-label', label));
+  card.append(element('h4', '', question));
+  card.append(element('strong', 'case-outcome', outcome));
+  card.append(element('p', '', description));
+  guidedCases.append(card);
+}
+
+guidedButton.addEventListener('click', async () => {
+  guidedButton.disabled = true;
+  guidedButton.textContent = 'Executando casos...';
+  guidedCases.hidden = false;
+  guidedCases.replaceChildren();
+  progress(0);
+  try {
+    const vpnQuestion = 'A VPN não conecta depois que troquei minha senha';
+    const vpn = await askDemo(vpnQuestion);
+    if (vpn.status !== 'solution') throw new Error('O caso de VPN não retornou uma orientação.');
+    demoCard('CASO 1 · ORIENTAÇÃO', vpnQuestion, `Artigo ${vpn.article.id}: ${vpn.article.title}`, `A base encontrou uma solução. Nesta simulação, o usuário confirma que ela resolveu o problema.`, 'success');
+    await pause(550);
+
+    progress(1);
+    const networkQuestion = 'Não consigo acessar a rede nem a pasta compartilhada';
+    const network = await askDemo(networkQuestion);
+    if (network.status !== 'solution') throw new Error('O caso de rede não retornou uma orientação.');
+    const followup = await askDemo(networkQuestion, [network.article.id]);
+    if (followup.status !== 'ticket') throw new Error('O encaminhamento do caso de rede falhou.');
+    demoCard('CASO 2 · NÃO RESOLVEU', networkQuestion, `Artigo ${network.article.id} testado → prévia de chamado`, 'A resposta negativa foi registrada no histórico; o sistema encerrou as tentativas relevantes e preparou o encaminhamento.', 'review');
+    await pause(550);
+
+    progress(2);
+    const unknownQuestion = 'Qual é o horário do almoço do refeitório?';
+    const unknown = await askDemo(unknownQuestion);
+    if (unknown.status !== 'ticket' || unknown.reason !== 'no_match') throw new Error('O caso fora da base não foi encaminhado.');
+    demoCard('CASO 3 · FORA DA BASE', unknownQuestion, 'Sem resposta inventada → prévia de chamado', 'Nenhum artigo confiável foi encontrado. A dúvida fica pronta para atendimento humano, sem abrir chamado real.', 'review');
+    guidedButton.textContent = '↻ Rodar novamente';
+    guidedSteps.forEach((item) => { item.classList.remove('active'); item.classList.add('done'); });
+  } catch (error) {
+    demoCard('ERRO NA DEMONSTRAÇÃO', 'Não foi possível concluir os casos', 'Tente rodar novamente', error.message, 'error');
+    guidedButton.textContent = '↻ Tentar novamente';
+  } finally {
+    guidedButton.disabled = false;
+  }
+});

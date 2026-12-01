@@ -8,6 +8,7 @@
   <title>Suporte inteligente · Ruan Gomes</title>
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/flow.css">
   <script src="/assets/app.js" defer></script>
 </head>
 <body>
@@ -48,6 +49,17 @@
         <div class="demo-top"><div><span class="demo-kicker">EXPERIMENTE</span><h2 id="demo-title">Assistente de suporte</h2></div><span class="live-pill"><span></span> Demo ativa</span></div>
         <div class="demo-note"><span aria-hidden="true">◇</span><p>Ambiente de demonstração. A busca é local sobre dados sintéticos; nenhum chamado real é aberto no GLPI.</p></div>
 
+        <section class="guided-demo" aria-labelledby="guided-title">
+          <span class="demo-kicker">VEJA FUNCIONAR</span>
+          <h3 id="guided-title">Três situações comuns, um clique</h3>
+          <p>O sistema consulta a base, orienta o usuário e decide quando encaminhar. Os resultados abaixo vêm da API desta demonstração.</p>
+          <button id="run-demo" class="primary-button demo-run" type="button">▶ Rodar demonstração</button>
+          <ol id="demo-progress" class="demo-progress" aria-label="Etapas da demonstração"><li data-step="0">1. Orientar</li><li data-step="1">2. Confirmar</li><li data-step="2">3. Encaminhar</li></ol>
+          <div id="demo-cases" class="demo-cases" aria-live="polite" hidden></div>
+        </section>
+
+        <details class="manual-panel"><summary>Testar uma pergunta própria <span>Opcional</span></summary>
+
         <form id="question-form" class="question-form">
           <label for="question">O que aconteceu?</label>
           <textarea id="question" name="question" rows="3" maxlength="500" minlength="4" placeholder="Ex.: A VPN não conecta depois que troquei minha senha" required></textarea>
@@ -58,6 +70,7 @@
 
         <div id="result" class="result" aria-live="polite" hidden></div>
         <div class="demo-footer"><span>Busca por similaridade · Sem chave de API</span><button id="reset-button" type="button" hidden>Nova pergunta</button></div>
+        </details>
       </section>
     </main>
 
